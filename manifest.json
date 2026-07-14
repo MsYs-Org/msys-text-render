@@ -1,0 +1,25 @@
+{
+  "schema": "msys.manifest.v1",
+  "package": {
+    "id": "org.msys.text-render",
+    "name": "MSYS Xft Batch Text Renderer",
+    "version": "0.1.0",
+    "kind": "tool",
+    "vendor": "MSYS",
+    "summary": "Short-lived anti-aliased UTF-8 renderer and Python stdlib client"
+  },
+  "components": [
+    {
+      "id": "protocol-info",
+      "name": "Text render protocol descriptor",
+      "runtime": "native",
+      "exec": ["@package/files/bin/msys-xft-render-batch", "--describe"],
+      "lifecycle": "manual",
+      "restart": "never",
+      "provides": [
+        {"capability": "text.render.xft.batch.v1", "exclusive": false}
+      ],
+      "permissions": ["display:x11-client"]
+    }
+  ]
+}
